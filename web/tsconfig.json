@@ -1,0 +1,19 @@
+{
+	"compilerOptions": {
+		"target": "ES2020",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"jsx": "react-jsx",
+		"strict": true,
+		"skipLibCheck": true,
+		"isolatedModules": true,
+		"noEmit": true,
+		"lib": ["ES2020", "DOM", "DOM.Iterable"],
+		"types": [],
+		"paths": {
+			"@core/*": ["../shared/core/*"],
+			"@mc-types": ["../shared/types.ts"]
+		}
+	},
+	"include": ["src/**/*.ts", "src/**/*.tsx", "../shared/core/**/*.ts", "../shared/types.ts"]
+}

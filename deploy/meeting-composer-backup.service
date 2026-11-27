@@ -1,0 +1,11 @@
+# Nightly backup of the sync server data (see meeting-composer-backup.timer).
+[Unit]
+Description=Meeting Composer sync server backup (SQLite .backup + tar of the data dir, 14 days)
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/meeting-composer-server/env
+ExecStart=@APP@/deploy/backup.sh
+UMask=0077
+Nice=10
+IOSchedulingClass=idle

@@ -1,0 +1,32 @@
+# systemd USER unit (no root needed): ~/.config/systemd/user/meeting-composer-server.service
+# Installed by deploy/install.sh, which fills in @NODE@ and @APP@.
+[Unit]
+Description=Meeting Composer sync server (Yjs/Hocuspocus, REST, web viewer)
+Documentation=file://@APP@/README.md
+# Binds to the Tailscale IP: if tailscale0 is not up yet the bind fails and systemd retries.
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=@APP@
+EnvironmentFile=%h/.config/meeting-composer-server/env
+Environment=NODE_ENV=production
+Environment=ENV_FILE=/dev/null
+Environment=WEB_DIR=@APP@/web/dist
+ExecStart=@NODE@ @APP@/dist/index.js
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+KillSignal=SIGTERM
+# private files (database, mirror, secret)
+UMask=0077
+NoNewPrivileges=yes
+# keep it light on a shared home PC
+MemoryHigh=512M
+MemoryMax=768M
+Nice=5
+
+[Install]
+WantedBy=default.target

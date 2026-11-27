@@ -1,0 +1,59 @@
+{
+	"name": "meeting-card-collab-server",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Self-hosted sync server for the Meeting Composer Obsidian plugin: accounts, workspaces, live collaborative editing (Yjs/Hocuspocus) and a read-only web viewer.",
+	"type": "module",
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"dev": "\"$npm_node_execpath\" node_modules/tsx/dist/cli.mjs watch src/index.ts",
+		"start": "\"$npm_node_execpath\" dist/index.js",
+		"build": "npm run typecheck && npm run build:server && npm run build:web",
+		"build:server": "\"$npm_node_execpath\" build.mjs",
+		"build:web": "\"$npm_node_execpath\" node_modules/vite/bin/vite.js build web",
+		"dev:web": "\"$npm_node_execpath\" node_modules/vite/bin/vite.js web",
+		"typecheck": "\"$npm_node_execpath\" node_modules/typescript/bin/tsc -p tsconfig.json --noEmit && \"$npm_node_execpath\" node_modules/typescript/bin/tsc -p web/tsconfig.json --noEmit",
+		"test": "\"$npm_node_execpath\" node_modules/vitest/vitest.mjs run",
+		"lint": "\"$npm_node_execpath\" node_modules/eslint/bin/eslint.js src test web/src --ext .ts,.tsx",
+		"check:web": "\"$npm_node_execpath\" scripts/web-check.mjs"
+	},
+	"license": "MIT",
+	"dependencies": {
+		"@hocuspocus/extension-database": "^3.4.4",
+		"@hocuspocus/server": "^3.4.4",
+		"argon2": "^0.44.0",
+		"better-sqlite3": "^12.11.1",
+		"express": "^5.3.0",
+		"jsonwebtoken": "^9.0.3",
+		"ws": "^8.23.0",
+		"yjs": "^13.6.33"
+	},
+	"devDependencies": {
+		"@hocuspocus/provider": "^3.4.4",
+		"@types/better-sqlite3": "^9.6.0",
+		"@types/express": "^5.0.6",
+		"@types/jsonwebtoken": "^9.0.10",
+		"@types/node": "^20.19.43",
+		"@types/react": "^18.3.32",
+		"@types/react-dom": "^18.3.7",
+		"@types/ws": "^8.18.2",
+		"@typescript-eslint/eslint-plugin": "^7.18.0",
+		"@typescript-eslint/parser": "^7.18.0",
+		"@vitejs/plugin-react": "^4.7.0",
+		"esbuild": "^0.25.12",
+		"eslint": "^8.57.1",
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1",
+		"tsx": "^4.23.15",
+		"typescript": "^5.9.3",
+		"vite": "^6.4.6",
+		"vitest": "^3.2.7"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/ZazaSaki/Meeting_Card_Collab_Server.git"
+	},
+	"author": "ZazaSaki"
+}

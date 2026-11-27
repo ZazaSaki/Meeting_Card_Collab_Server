@@ -1,0 +1,27 @@
+# Docker Compose (your user needs to be in the docker group). Replaces the systemd user unit:
+#   systemctl --user disable --now meeting-composer-server
+#   docker compose up -d --build
+# Data stays in the same host folder as the systemd setup, so switching keeps accounts and notes.
+services:
+  meeting-composer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: meeting-composer-server:latest
+    restart: unless-stopped
+    # Publish on one address only: BIND_IP=127.0.0.1 (behind a TLS proxy) or this machine's VPN/Tailscale IP.
+    # Never 0.0.0.0 without TLS in front.
+    ports:
+      - "${BIND_IP:-127.0.0.1}:8787:8787"
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:8787}
+      # JWT_SECRET: leave unset to use DATA_DIR/jwt-secret (generated once)
+    volumes:
+      - ${HOME}/meeting-composer-data:/data
+    mem_limit: 768m
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
